@@ -110,51 +110,99 @@ namespace c_advanced_session03
             //Build a phone book application. 
             //1.Create a Collection  with 4 contacts(name → phone number)
 
-            Dictionary<string, string> phoneBook = new Dictionary<string, string>()
-            {
-                ["Ahmed"] = "0101111111",
-                ["Sara"] = "0102222222",
-                ["Ali"] = "0103333333",
-                ["Mona"] = "0104444444",
-            };
+            //Dictionary<string, string> phoneBook = new Dictionary<string, string>()
+            //{
+            //    ["Ahmed"] = "0101111111",
+            //    ["Sara"] = "0102222222",
+            //    ["Ali"] = "0103333333",
+            //    ["Mona"] = "0104444444",
+            //};
 
-            //2.Add a new contact using [] syntax (add or update) 
+            ////2.Add a new contact using [] syntax (add or update) 
 
-            phoneBook["Omar"] = "01055555555";
-            phoneBook["Ahmed"] = "01099999999";
+            //phoneBook["Omar"] = "01055555555";
+            //phoneBook["Ahmed"] = "01099999999";
 
-            //3.Try adding a duplicate using .Add() — catch the exception and print the error
+            ////3.Try adding a duplicate using .Add() — catch the exception and print the error
 
-            try
-            {
-                phoneBook.Add("Sara", "01000000000");
-            }catch (Exception ex)
-            {
-                Console.WriteLine($"Error : {ex.Message}");
-            }
+            //try
+            //{
+            //    phoneBook.Add("Sara", "01000000000");
+            //}catch (Exception ex)
+            //{
+            //    Console.WriteLine($"Error : {ex.Message}");
+            //}
 
-            //4.Try adding a duplicate using .TryAdd() — print whether it succeeded
+            ////4.Try adding a duplicate using .TryAdd() — print whether it succeeded
 
-            bool added = phoneBook.TryAdd("Sara", "01000000000");
-            Console.WriteLine($"Succeeded: {added}");
+            //bool added = phoneBook.TryAdd("Sara", "01000000000");
+            //Console.WriteLine($"Succeeded: {added}");
 
-            //5.Search for a contact that doesn’t exist
+            ////5.Search for a contact that doesn’t exist
 
-            if (phoneBook.ContainsKey("Mohamed"))
-                Console.WriteLine(phoneBook["Mohamed"]);
-            else
-                Console.WriteLine("Mohamed not found");
+            //if (phoneBook.ContainsKey("Mohamed"))
+            //    Console.WriteLine(phoneBook["Mohamed"]);
+            //else
+            //    Console.WriteLine("Mohamed not found");
 
-            //6.Get a contact with a fallback of "Not Found"
+            ////6.Get a contact with a fallback of "Not Found"
 
-            string phone = phoneBook.GetValueOrDefault("Mohamed", "Not Found");
-            Console.WriteLine($"Mohamed: {phone}");
+            //string phone = phoneBook.GetValueOrDefault("Mohamed", "Not Found");
+            //Console.WriteLine($"Mohamed: {phone}");
 
-            //7.Print all Keys on one line, then all Values on another line
+            ////7.Print all Keys on one line, then all Values on another line
 
-            Console.WriteLine($"Keys: {string.Join(", " , phoneBook.Keys)}");
-            Console.WriteLine($"Values: {string.Join(", " , phoneBook.Values)}");
+            //Console.WriteLine($"Keys: {string.Join(", " , phoneBook.Keys)}");
+            //Console.WriteLine($"Values: {string.Join(", " , phoneBook.Values)}");
 
+            #endregion
+
+            #region Exercise 4: Unique Email Validator
+            //Use Collection to manage unique email addresses. 
+            //1.Create a HashSet<string> with a case -insensitive comparer: new
+            // HashSet<string>(StringComparer.OrdinalIgnoreCase)
+
+            HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            //2.Add these emails: "ahmed@test.com", "AHMED@test.com", "sara@test.com", 
+            //"Sara@Test.Com"
+
+            emails.Add("ahmed@test.com");
+            emails.Add("AHMED@test.com");
+            emails.Add("sara@test.com");
+            emails.Add("Sara@Test.Com");
+
+            //3.Print Count — how many are actually stored? Explain why.
+
+            Console.WriteLine(emails.Count); // 2 because HashSet do not allow items duplications
+            foreach (var e in emails)
+                Console.WriteLine(e);
+
+            //4.Create two sets: Set A = { 1, 2, 3, 4, 5 } and Set B = { 4,5,6,7,8}
+
+            HashSet<int> SetA = [1, 2, 3, 4, 5];
+            HashSet<int> SetB = [4, 5, 6, 7, 8];
+
+            //5.Print the result of: UnionWith, IntersectWith, ExceptWith
+
+            HashSet<int> union = new HashSet<int>(SetA);
+            union.UnionWith(SetB);
+            Console.WriteLine($"Union: {string.Join(", ", union)}");
+
+            HashSet<int> intersect = new HashSet<int>(SetA);
+            intersect.IntersectWith(SetB);
+            Console.WriteLine($"Intersect: {string.Join(", ", intersect)}");
+
+
+            HashSet<int> except = new HashSet<int>(SetA);
+            except.ExceptWith(SetB);
+            Console.WriteLine($"Except: {string.Join(", ", except)}");
+
+
+            //6.Use IsSubsetOf to check if { 1,2} is a subset of Set A
+
+            HashSet<int> small = new HashSet<int> { 1, 2 };
+            Console.WriteLine($"Is 1,2 subset of A? {small.IsSubsetOf(SetA)} ");
             #endregion
 
 
