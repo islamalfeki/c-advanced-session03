@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Drawing;
 using System.Reflection.Metadata;
+using System.Timers;
 using System.Xml.Linq;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -213,49 +214,83 @@ namespace c_advanced_session03
 
             //Simulate a printer queue  
 
-            Queue<string> printer = new Queue<string>();
+            //Queue<string> printer = new Queue<string>();
 
-            //Create a Queue<string> and enqueue 5 documents: "Report.pdf", "Invoice.pdf", 
-            //"Letter.docx", "Resume.pdf", "Photo.jpg"
+            ////Create a Queue<string> and enqueue 5 documents: "Report.pdf", "Invoice.pdf", 
+            ////"Letter.docx", "Resume.pdf", "Photo.jpg"
 
-            printer.Enqueue("Report.pdf");
-            printer.Enqueue("Invoice.pdf");
-            printer.Enqueue("Letter.docx");
-            printer.Enqueue("Resume.pdf");
-            printer.Enqueue("Photo.jpg");
+            //printer.Enqueue("Report.pdf");
+            //printer.Enqueue("Invoice.pdf");
+            //printer.Enqueue("Letter.docx");
+            //printer.Enqueue("Resume.pdf");
+            //printer.Enqueue("Photo.jpg");
 
-            //1.Print the queue contents and Count
+            ////1.Print the queue contents and Count
 
-            foreach (var item in  printer)
-            {
-                Console.WriteLine(item);
-            }
+            //foreach (var item in printer)
+            //{
+            //    Console.WriteLine(item);
+            //}
 
-            Console.WriteLine($"Count: {printer.Count}");
+            //Console.WriteLine($"Count: {printer.Count}");
 
-            //2.Use Peek to see which document will print next(without removing)
+            ////2.Use Peek to see which document will print next(without removing)
 
-            Console.WriteLine($"Next to print: { printer.Peek()}");
+            //Console.WriteLine($"Next to print: {printer.Peek()}");
 
-            //3.Process the queue: Dequeue each document and print "Printing: [name]"
+            ////3.Process the queue: Dequeue each document and print "Printing: [name]"
 
-            while( printer.Count > 0)
-            {
-                string doc = printer.Dequeue();
-                Console.WriteLine($"Printing: {doc}");
-            }
+            //while (printer.Count > 0)
+            //{
+            //    string doc = printer.Dequeue();
+            //    Console.WriteLine($"Printing: {doc}");
+            //}
 
-            //4.Try TryDequeue on the now-empty queue — what happens?
+            ////4.Try TryDequeue on the now-empty queue — what happens?
 
-            if(printer.TryDequeue(out string? document))
-                Console.WriteLine($"Printing: {document}");
-            Console.WriteLine("No Element Found in This Queue");
-
-            // TryDequeue gives False Because Queue is empty
+            //bool tryDequeue = printer.TryDequeue(out string? document);
+            //Console.WriteLine($"TryDequeue Succeeded: {tryDequeue}");
+            //// TryDequeue gives False Because Queue is empty
 
             #endregion
 
+            #region Exercise 6: Browser History (Undo)
 
+            //Simulate browser back/forward  
+            //Create a Stack<string> for browser history
+            //1.Push 5 URLs: "google.com", "github.com", "stackoverflow.com", "youtube.com",
+            //"claude.ai"
+
+            Stack<string> browserHistory = new Stack<string>();
+            browserHistory.Push("google.com");
+            browserHistory.Push("github.com");
+            browserHistory.Push("stackoverflow.com");
+            browserHistory.Push("youtube.com");
+            browserHistory.Push("claude.ai");
+
+            //2.Use Peek to see the current page(top of stack)
+
+            Console.WriteLine($"Current Page: {browserHistory.Peek()}");
+
+            //3.Press "back" 3 times using Pop — print each page you leave
+
+            for(int i = 0; i < 3 ; i++)
+            {
+               string popped = browserHistory.Pop();
+                Console.WriteLine($"Leaving: {popped}");
+            }
+
+            //4.Print the current page after going back
+
+            Console.WriteLine($"Current Page now: {browserHistory.Peek()}");
+
+            //5.Try TryPop on an empty stack — what happens?
+            browserHistory.Clear();
+
+
+            bool tryPop = browserHistory.TryPop(out string? resut);
+            Console.WriteLine($"TryPop Succeeded: {tryPop}");  // TryPop gives False because stack is empty
+            #endregion
         }
     }
 }
