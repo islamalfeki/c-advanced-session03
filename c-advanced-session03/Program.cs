@@ -1,5 +1,9 @@
 ﻿using Microsoft.VisualBasic;
+using System.Collections;
+using System.Drawing;
+using System.Reflection.Metadata;
 using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace c_advanced_session03
@@ -158,51 +162,97 @@ namespace c_advanced_session03
             #endregion
 
             #region Exercise 4: Unique Email Validator
-            //Use Collection to manage unique email addresses. 
-            //1.Create a HashSet<string> with a case -insensitive comparer: new
-            // HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            ////Use Collection to manage unique email addresses. 
+            ////1.Create a HashSet<string> with a case -insensitive comparer: new
+            //// HashSet<string>(StringComparer.OrdinalIgnoreCase)
 
-            HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            //HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            //2.Add these emails: "ahmed@test.com", "AHMED@test.com", "sara@test.com", 
-            //"Sara@Test.Com"
+            ////2.Add these emails: "ahmed@test.com", "AHMED@test.com", "sara@test.com", 
+            ////"Sara@Test.Com"
 
-            emails.Add("ahmed@test.com");
-            emails.Add("AHMED@test.com");
-            emails.Add("sara@test.com");
-            emails.Add("Sara@Test.Com");
+            //emails.Add("ahmed@test.com");
+            //emails.Add("AHMED@test.com");
+            //emails.Add("sara@test.com");
+            //emails.Add("Sara@Test.Com");
 
-            //3.Print Count — how many are actually stored? Explain why.
+            ////3.Print Count — how many are actually stored? Explain why.
 
-            Console.WriteLine(emails.Count); // 2 because HashSet do not allow items duplications
-            foreach (var e in emails)
-                Console.WriteLine(e);
+            //Console.WriteLine(emails.Count); // 2 because HashSet do not allow items duplications
+            //foreach (var e in emails)
+            //    Console.WriteLine(e);
 
-            //4.Create two sets: Set A = { 1, 2, 3, 4, 5 } and Set B = { 4,5,6,7,8}
+            ////4.Create two sets: Set A = { 1, 2, 3, 4, 5 } and Set B = { 4,5,6,7,8}
 
-            HashSet<int> SetA = [1, 2, 3, 4, 5];
-            HashSet<int> SetB = [4, 5, 6, 7, 8];
+            //HashSet<int> SetA = [1, 2, 3, 4, 5];
+            //HashSet<int> SetB = [4, 5, 6, 7, 8];
 
-            //5.Print the result of: UnionWith, IntersectWith, ExceptWith
+            ////5.Print the result of: UnionWith, IntersectWith, ExceptWith
 
-            HashSet<int> union = new HashSet<int>(SetA);
-            union.UnionWith(SetB);
-            Console.WriteLine($"Union: {string.Join(", ", union)}");
+            //HashSet<int> union = new HashSet<int>(SetA);
+            //union.UnionWith(SetB);
+            //Console.WriteLine($"Union: {string.Join(", ", union)}");
 
-            HashSet<int> intersect = new HashSet<int>(SetA);
-            intersect.IntersectWith(SetB);
-            Console.WriteLine($"Intersect: {string.Join(", ", intersect)}");
-
-
-            HashSet<int> except = new HashSet<int>(SetA);
-            except.ExceptWith(SetB);
-            Console.WriteLine($"Except: {string.Join(", ", except)}");
+            //HashSet<int> intersect = new HashSet<int>(SetA);
+            //intersect.IntersectWith(SetB);
+            //Console.WriteLine($"Intersect: {string.Join(", ", intersect)}");
 
 
-            //6.Use IsSubsetOf to check if { 1,2} is a subset of Set A
+            //HashSet<int> except = new HashSet<int>(SetA);
+            //except.ExceptWith(SetB);
+            //Console.WriteLine($"Except: {string.Join(", ", except)}");
 
-            HashSet<int> small = new HashSet<int> { 1, 2 };
-            Console.WriteLine($"Is 1,2 subset of A? {small.IsSubsetOf(SetA)} ");
+
+            ////6.Use IsSubsetOf to check if { 1,2} is a subset of Set A
+
+            //HashSet<int> small = new HashSet<int> { 1, 2 };
+            //Console.WriteLine($"Is 1,2 subset of A? {small.IsSubsetOf(SetA)} ");
+            #endregion
+
+            #region Exercise 5: Print Queue Simulator
+
+            //Simulate a printer queue  
+
+            Queue<string> printer = new Queue<string>();
+
+            //Create a Queue<string> and enqueue 5 documents: "Report.pdf", "Invoice.pdf", 
+            //"Letter.docx", "Resume.pdf", "Photo.jpg"
+
+            printer.Enqueue("Report.pdf");
+            printer.Enqueue("Invoice.pdf");
+            printer.Enqueue("Letter.docx");
+            printer.Enqueue("Resume.pdf");
+            printer.Enqueue("Photo.jpg");
+
+            //1.Print the queue contents and Count
+
+            foreach (var item in  printer)
+            {
+                Console.WriteLine(item);
+            }
+
+            Console.WriteLine($"Count: {printer.Count}");
+
+            //2.Use Peek to see which document will print next(without removing)
+
+            Console.WriteLine($"Next to print: { printer.Peek()}");
+
+            //3.Process the queue: Dequeue each document and print "Printing: [name]"
+
+            while( printer.Count > 0)
+            {
+                string doc = printer.Dequeue();
+                Console.WriteLine($"Printing: {doc}");
+            }
+
+            //4.Try TryDequeue on the now-empty queue — what happens?
+
+            if(printer.TryDequeue(out string? document))
+                Console.WriteLine($"Printing: {document}");
+            Console.WriteLine("No Element Found in This Queue");
+
+            // TryDequeue gives False Because Queue is empty
+
             #endregion
 
 
